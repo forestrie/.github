@@ -1,6 +1,8 @@
 <!--toc:start-->
 ## Status
 
+`forest-1` is a private repository: its badges render only for org members.
+
 [forest-1]: https://github.com/forestrie/forest-1
 [arbor]: https://github.com/forestrie/arbor
 [arbor-flux]: https://github.com/forestrie/arbor-flux
@@ -35,5 +37,5 @@
 
 
 [canopy]: https://github.com/forestrie/canopy
-[canopy-ci]: https://github.com/forestrie/canopy/actions/workflows/test.yml
-[canopy-badge]: https://github.com/forestrie/canopy/actions/workflows/test.yml/badge.svg
+[canopy-ci]: https://github.com/forestrie/canopy/actions/workflows/ci.yml
+[canopy-badge]: https://github.com/forestrie/canopy/actions/workflows/ci.yml/badge.svg
