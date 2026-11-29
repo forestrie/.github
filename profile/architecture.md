@@ -27,6 +27,10 @@ certificates**: log‑bound, range‑bound grants of signing to an ephemeral key
 the sealer holds in memory. Decline to renew the delegation and the operator
 can sequence nothing further in your name.
 
+In SCITT terms, the Transparency Service is split in two: the operator runs
+registration and sequencing, and the log owner holds the signing authority
+behind every receipt.
+
 ```mermaid
 flowchart LR
   submitter([Submitter])
@@ -67,14 +71,20 @@ are *derivable from the data*: hold the tile containing your leaf plus a
 checkpoint and you can mint a receipt offline, byte‑identical to one issued
 by the API. The API is a convenience, not an authority.
 
+Receipts are [COSE Receipts][rfc9942] in the
+[MMR profile][mmr-profile]. Public tiles meet SCITT's Replayability
+requirement ([RFC 9943 §5.1.3][rfc9943-vds]) for anyone, not only for
+authorised actors.
+
 This is what makes the exit story real: the last massif tile plus the
 on‑chain checkpoint history is everything needed to keep issuing and
 verifying receipts forever, with nothing further from the operator.
 
 ## 3. Grant‑based authority — SCITT built using SCITT
 
-SCITT requires a transparency service to authorize what it registers.
-Forestrie implements that authorization out of SCITT itself: a **grant** is a
+SCITT has a Transparency Service enforce a Registration Policy before it
+registers a Signed Statement ([RFC 9943][rfc9943]). Forestrie implements that
+policy out of SCITT itself: a **grant** is a
 COSE‑signed statement, registered in an **authority log**, receipted, and
 verified with the very same offline verifier as any data entry. The access
 control plane is not bespoke and not hidden — it is transparent, auditable
@@ -96,7 +106,9 @@ flowchart TD
 ## 4. Split‑view protection is software
 
 A transparency log can self‑certify almost everything — except that it shows
-everyone the same history. Forestrie externalises exactly that one guarantee
+everyone the same history. That is Non‑equivocation, one of the three
+properties [RFC 9943 §5.1.3][rfc9943-vds] requires of a verifiable data
+structure. Forestrie externalises exactly that one guarantee
 to a contract: a **Univocity instance** on a public EVM chain accepts a new
 checkpoint only with a valid consistency proof against the accumulator state
 it already holds. An operator cannot present different views to different
@@ -131,8 +143,19 @@ log key, the Univocity contract, and the public chain — never the operator.
 | Independent replication and offline verification | [veracity](https://github.com/forestrie/veracity) |
 | Core MMR ledger format | [go-merklelog](https://github.com/forestrie/go-merklelog) |
 
-The ledger format and receipt profile are specified in
-[draft-ietf-scitt-receipts-mmr-profile](https://datatracker.ietf.org/doc/draft-ietf-scitt-receipts-mmr-profile/)
-(COSE Receipts for MMRs, a SCITT working group draft), a profile of
-[RFC 9942](https://www.rfc-editor.org/rfc/rfc9942.html) (COSE Receipts).
+## Standards
+
+| Standard | Forestrie's use | Status |
+|:--|:--|:--|
+| [RFC 9943][rfc9943] SCITT architecture | the roles and properties above | — |
+| [RFC 9942][rfc9942] COSE Receipts | receipts of inclusion and consistency | implemented |
+| [COSE Receipts for MMRs][mmr-profile] | the verifiable data structure and its receipts | -00, with the exceptions recorded in the draft's Implementation Status appendix; -01 in progress |
+| [SCRAPI][scrapi] | statement registration and receipt resolution | follows SCRAPI under per‑forest paths, with grant registration as a Forestrie extension; `/.well-known/scitt-keys` from -11 not yet served |
+
 See the [roadmap](./roadmap.md) for where this is going.
+
+[rfc9942]: https://www.rfc-editor.org/rfc/rfc9942.html
+[rfc9943]: https://www.rfc-editor.org/rfc/rfc9943.html
+[rfc9943-vds]: https://www.rfc-editor.org/rfc/rfc9943.html#section-5.1.3
+[mmr-profile]: https://datatracker.ietf.org/doc/draft-ietf-scitt-receipts-mmr-profile/
+[scrapi]: https://datatracker.ietf.org/doc/draft-ietf-scitt-scrapi/
