@@ -40,12 +40,14 @@ for a healthy one.
 
 - **Liveness is not qualification.** The endpoints badge is a reachability
   probe. It runs no system tests, so it cannot go red on a test regression.
-  The qualification badges reproduce the wire manifest (CLI and service pins
-  per ADR-0054) from the latest qualified release manifest and run
-  orchestrator-system-e2e against the lane.
+  The qualification badges run system-testing orchestrator-system-e2e. Lane
+  A, via `qualify-dev`, captures the release frontier (CLI and service pins
+  per ADR-0054), proves it, and publishes it as a `qualified/<run>` GitHub
+  Release (ADR-0061). Lane B, via `qualify-stage`, soaks the latest qualified
+  release on the stage tier.
 - **The full spec inventory, not the Actions conclusion.** Each source checks
   the lane's declared spec inventory (release-orchestrator
-  `config/t3-inventory.json`). A spec that silently `test.skip`s, because a
+  `config/lane-inventory.json`). A spec that silently `test.skip`s, because a
   secret is unset or an env gate is unwired, fails the lane instead of passing
   it.
 - **Why mirrors.** The sources live in private repositories, whose `badge.svg`

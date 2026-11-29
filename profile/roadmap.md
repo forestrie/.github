@@ -40,8 +40,8 @@ single storage object. Receipts and checkpoints are COSE/CBOR, as specified by
 ## Further reading
 
 - [Relation to Certificate Transparency and Sunlight tiles](https://github.com/robinbryce/mmriver-supplimental/blob/main/if-you-go-down-to-the-woods-today.md)
-- [1‑D↔2‑D Merkle tree equivalences](https://github.com/robinbryce/draft-bryce-cose-merkle-mountain-range-proofs/blob/main/1d-2d-tree-equivalences.md)
-- [Python reference algorithms](https://github.com/robinbryce/draft-bryce-cose-merkle-mountain-range-proofs/blob/main/algorithms.py)
+- [1‑D↔2‑D Merkle tree equivalences](https://github.com/robinbryce/draft-bryce-cose-merkle-mountain-range-proofs/blob/main/1d-2d-tree-equivalences.md) (archived predecessor draft)
+- [Python reference algorithms](https://github.com/ietf-wg-scitt/draft-ietf-scitt-receipts-mmr-profile/tree/main/tools): the draft's python blocks, run against known-answer vectors in CI
 - [TypeScript minimal implementation](https://github.com/robinbryce/mmriver-tiles-ts/blob/main/README.md)
 
 [rfc9942]: https://www.rfc-editor.org/rfc/rfc9942.html
