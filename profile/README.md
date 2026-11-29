@@ -7,7 +7,7 @@ same history.
 Forestrie uses the IETF SCITT standards wherever a participant touches it.
 Signed Statements go in through a [SCRAPI][scrapi]‑shaped API, and
 [COSE Receipts][rfc9942] come out over a Merkle Mountain Range, as specified by
-[COSE Receipts for MMRs][mmr-profile]. Forestrie's maintainers co‑author that
+[COSE Receipts for MMRs][mmr-profile]. A Forestrie maintainer co‑authors that
 SCITT working group draft, and Forestrie is one of the implementations it
 lists.
 
@@ -15,7 +15,7 @@ lists.
 
 | [RFC 9943][rfc9943] | Forestrie |
 |:--|:--|
-| Transparency Service | split in two: an operator that sequences and stores, and a log owner whose own key signs every checkpoint, delegated to the operator one window at a time |
+| Transparency Service | split in two: an operator that sequences and stores, and a log owner whose own key authorises every checkpoint signature, one short‑lived delegation at a time |
 | Registration Policy | grants: Signed Statements registered in an authority log and verified like any other entry, so the policy is itself transparent |
 | Receipt | COSE Receipts of inclusion and consistency, which anyone can derive offline from public tiles and a checkpoint |
 | Non‑equivocation | a Univocity contract on a public chain accepts a checkpoint only with a valid consistency proof |
