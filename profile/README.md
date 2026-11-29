@@ -17,9 +17,9 @@ See the [architecture](./architecture.md) for how the core elements fit together
 | endpoints (liveness) | [![status][forestrie-status-badge]][forestrie-status] |
 | Lane A qualification (dev T3) | [![status][qualify-dev-badge]][qualify-dev] |
 | Lane B qualification (stage T3) | [![status][qualify-stage-badge]][qualify-stage] |
-| univocity deploy | [v0.1.8][univocity-deploy] |
-| lane A manifest | [release-manifest][lane-a-manifest] |
-| lane B manifest | [lane-b.jsonc][lane-b-manifest] |
+| univocity deploy | [v0.5.0][univocity-deploy] |
+| lane A manifest | [qualified/44091469969][lane-a-manifest] |
+| lane B manifest (last promotion) | [promoted/43628491719][lane-b-manifest] |
 
 The **endpoints (liveness)** badge is a reachability probe, not a test gate. It
 is green when the public per-lane SCRAPI endpoints (scitt-configuration,
@@ -29,14 +29,15 @@ system (T3) tests, so it cannot go red on a test regression — a green liveness
 badge is not a statement that the platform is qualifying.
 
 The **qualification** badges track the end-to-end system (T3) suites that gate
-promotion, each reproducing the wire manifest (CLI/service pins per ADR-0054)
-from the latest qualified release-manifest and running orchestrator-system-e2e:
-Lane A via release-orchestrator qualify-dev, Lane B via qualify-stage. A red
-qualification badge means the lane is failing its T3 gate even while its
-endpoints stay live.
+promotion, each running system-testing orchestrator-system-e2e. Lane A, via
+release-orchestrator qualify-dev, captures the release frontier (CLI/service
+pins per ADR-0054), proves it, and publishes it as a `qualified/<run>` GitHub
+Release (ADR-0061). Lane B, via qualify-stage, soaks the latest qualified
+release on the stage tier. A red qualification badge means the lane is failing
+its T3 gate even while its endpoints stay live.
 
 All three badges check the lane's full declared spec inventory
-(release-orchestrator `config/t3-inventory.json`) rather than just the GitHub
+(release-orchestrator `config/lane-inventory.json`) rather than just the GitHub
 Actions conclusion: a spec that silently `test.skip`s — because a secret is
 unset or an env gate is unwired — fails the lane instead of passing it.
 
@@ -87,9 +88,9 @@ See also:
 [qualify-dev-badge]: https://github.com/forestrie/.github/actions/workflows/status-lane-a.yml/badge.svg
 [qualify-stage]: https://github.com/forestrie/.github/actions/workflows/status-lane-b.yml
 [qualify-stage-badge]: https://github.com/forestrie/.github/actions/workflows/status-lane-b.yml/badge.svg
-[univocity-deploy]: https://github.com/forestrie/univocity/releases/tag/v0.1.8
-[lane-a-manifest]: https://github.com/forestrie/release-orchestrator/blob/main/manifests/releases/29648215010/release-manifest.jsonc
-[lane-b-manifest]: https://github.com/forestrie/system-testing/blob/main/manifests/lane-b.jsonc
+[univocity-deploy]: https://github.com/forestrie/univocity/releases/tag/v0.5.0
+[lane-a-manifest]: https://github.com/forestrie/release-orchestrator/releases/tag/qualified/44091469969
+[lane-b-manifest]: https://github.com/forestrie/release-orchestrator/releases/tag/promoted/43628491719
 
 [canopy]: https://github.com/forestrie/canopy
 [arbor]: https://github.com/forestrie/arbor

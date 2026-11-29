@@ -132,7 +132,7 @@ log key, the Univocity contract, and the public chain — never the operator.
 | Core MMR ledger format | [go-merklelog](https://github.com/forestrie/go-merklelog) |
 
 The ledger format and receipt profile are specified in
-[draft-bryce-cose-receipts-mmr-profile](https://www.ietf.org/archive/id/draft-bryce-cose-receipts-mmr-profile-00.html),
-a profile of
-[draft-ietf-cose-merkle-tree-proofs](https://www.ietf.org/archive/id/draft-ietf-cose-merkle-tree-proofs-16.html).
+[draft-ietf-scitt-receipts-mmr-profile](https://datatracker.ietf.org/doc/draft-ietf-scitt-receipts-mmr-profile/)
+(COSE Receipts for MMRs, a SCITT working group draft), a profile of
+[RFC 9942](https://www.rfc-editor.org/rfc/rfc9942.html) (COSE Receipts).
 See the [roadmap](./roadmap.md) for where this is going.
