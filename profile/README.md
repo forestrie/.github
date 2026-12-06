@@ -11,6 +11,19 @@ Signed Statements go in through a [SCRAPI][scrapi]‑shaped API, and
 SCITT working group draft, and Forestrie is one of the implementations it
 lists.
 
+**Implementation status, December 2026.** Receipts: since 6 December both
+public deployments, dev and stage, issue receipts to
+[draft ‑01][mmr-profile-01] of COSE Receipts for MMRs, which
+[`@forestrie/receipt-verify`][receipt-verify] verifies offline. Receipts issued
+before then follow draft ‑00 and still verify with its 3.3 releases. API: the
+register, registration‑status and receipt operations of
+[SCRAPI draft ‑05][scrapi-05], and its transparency configuration. Admission: a
+Signed Statement, tagged or untagged, registers only under a grant that
+authorises its signer, the Registration Policy below. Still open: the `vds`
+value 3 awaits IANA assignment, and interoperability with other ‑01
+implementations is untested. The protocol's
+[implementation status][impl-status] lists every known gap.
+
 ## Forestrie in SCITT terms
 
 | [RFC 9943][rfc9943] | Forestrie |
@@ -52,6 +65,10 @@ badge goes red on failure and on silence ([how the badges work][badges]).
 [rfc9943]: https://www.rfc-editor.org/rfc/rfc9943.html
 [mmr-profile]: https://datatracker.ietf.org/doc/draft-ietf-scitt-receipts-mmr-profile/
 [scrapi]: https://datatracker.ietf.org/doc/draft-ietf-scitt-scrapi/
+[mmr-profile-01]: https://datatracker.ietf.org/doc/html/draft-ietf-scitt-receipts-mmr-profile-01
+[scrapi-05]: https://datatracker.ietf.org/doc/html/draft-ietf-scitt-scrapi-05
+[receipt-verify]: https://www.npmjs.com/package/@forestrie/receipt-verify
+[impl-status]: https://github.com/forestrie/protocol/blob/main/spec/implementation-status.md
 [badges]: https://github.com/forestrie/.github#public-status-badges
 
 [endpoints]: https://github.com/forestrie/.github/actions/workflows/status-endpoints.yml
